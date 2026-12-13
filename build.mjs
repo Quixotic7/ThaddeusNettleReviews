@@ -40,6 +40,7 @@ function inline(s) {
     .replace(/\*([^*]+)\*/g, "<em>$1</em>")
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
 }
+const IMG = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)\s*$/;
 function markdown(src) {
   const lines = src.split("\n"), out = [];
   let i = 0;
@@ -50,6 +51,15 @@ function markdown(src) {
       const buf = []; i++;
       while (i < lines.length && !lines[i].startsWith("```")) buf.push(lines[i++]);
       i++; out.push(`<pre><code>${esc(buf.join("\n"))}</code></pre>`); continue;
+    }
+    // Images: ![alt](img/path "caption") alone on a line. Several in a row make a gallery of screens,
+    // drawn with hard pixels at twice their size.
+    if (IMG.test(l)) {
+      const figs = [];
+      while (i < lines.length && IMG.test(lines[i])) figs.push(lines[i++].match(IMG));
+      const fig = ([, alt, src, cap]) => `<figure><img src="${esc(src.startsWith("img/") ? "../" + src : src)}" alt="${esc(alt)}" loading="lazy">${cap ? `<figcaption>${inline(cap)}</figcaption>` : ""}</figure>`;
+      out.push(figs.length > 1 ? `<div class="gallery">${figs.map(fig).join("")}</div>` : fig(figs[0]));
+      continue;
     }
     let h = l.match(/^(#{1,4})\s+(.*)$/);
     if (h) { const n = h[1].length + 1; out.push(`<h${n}>${inline(h[2])}</h${n}>`); i++; continue; }
@@ -67,7 +77,7 @@ function markdown(src) {
       out.push(`<${tag}>${items.map((t) => `<li>${inline(t)}</li>`).join("")}</${tag}>`); continue;
     }
     const buf = [];
-    while (i < lines.length && lines[i].trim() && !/^(#|>|```|\s*([-*]|\d+\.)\s)/.test(lines[i])) buf.push(lines[i++]);
+    while (i < lines.length && lines[i].trim() && !/^(#|>|```|!\[|\s*([-*]|\d+\.)\s)/.test(lines[i])) buf.push(lines[i++]);
     out.push(`<p>${inline(buf.join(" "))}</p>`);
   }
   return out.join("\n");

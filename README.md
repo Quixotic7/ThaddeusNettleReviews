@@ -51,6 +51,8 @@ Then open http://localhost:8000. Add `DRAFTS=1` before `node` to include drafts.
 | `slug` | no | defaults to the file name |
 | `draft` | no | `true` keeps it off the site |
 
+Images: put them in `assets/img/reviews/<review>/` and write `![alt text](img/reviews/<review>/file.webp "caption")` on a line of its own. Several image lines in a row become a gallery drawn with hard pixels at twice their size, for screen captures at native resolution.
+
 Search matches every word typed against title, deck, subject, tags and body. Several tags chosen means a post must have all of them. Both live in the URL (`?q=reverb&tag=plugins`), so a filtered feed can be linked.
 
 ## Look and assets
