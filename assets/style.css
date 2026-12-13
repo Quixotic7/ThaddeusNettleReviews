@@ -1,0 +1,50 @@
+:root {
+  --paper: #f6f1e7;
+  --ink: #1d1a16;
+  --muted: #6b6257;
+  --rule: #d8cfbf;
+  --accent: #8a2b1d; /* nettle-sting red */
+  --leaf: #3f5a33;
+  --measure: 40rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #191714; --ink: #ece5d8; --muted: #a39887; --rule: #3a342c; --accent: #e07a5f; --leaf: #9cb98a; }
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); }
+body { margin: 0 auto; max-width: var(--measure); padding: 2rem 1.25rem 4rem; font: 1.125rem/1.6 Georgia, "Iowan Old Style", "Times New Roman", serif; }
+a { color: var(--accent); }
+.masthead { border-bottom: 3px double var(--ink); padding-bottom: 1rem; margin-bottom: 2rem; }
+.brand { font-size: 2.25rem; font-weight: bold; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+.masthead p { margin: 0.25rem 0 0; color: var(--muted); font-style: italic; }
+
+.finder { margin-bottom: 1.5rem; }
+.finder label { display: block; font-weight: bold; margin-bottom: 0.25rem; }
+#q { width: 100%; font: inherit; padding: 0.5rem 0.75rem; border: 1px solid var(--rule); border-radius: 4px; background: transparent; color: inherit; }
+#q:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tagbar { margin-top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.status { color: var(--muted); font-size: 0.95rem; margin: 0.75rem 0 0; }
+
+.tag { display: inline-block; font: 0.85rem/1.2 ui-monospace, Menlo, monospace; padding: 0.3rem 0.55rem; border: 1px solid var(--leaf); border-radius: 3px; color: var(--leaf); background: transparent; text-decoration: none; cursor: pointer; }
+.tag:hover { background: color-mix(in srgb, var(--leaf) 12%, transparent); }
+.tag[aria-pressed="true"] { background: var(--leaf); color: var(--paper); }
+
+.feed { list-style: none; margin: 0; padding: 0; }
+.card { border-top: 1px solid var(--rule); padding: 1.25rem 0; }
+.card h2 { margin: 0.2rem 0; font-size: 1.5rem; line-height: 1.25; }
+.card h2 a { color: var(--ink); text-decoration: none; }
+.card h2 a:hover { color: var(--accent); }
+.meta { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.deck { margin: 0.4rem 0; font-style: italic; }
+.rating { color: var(--accent); font-weight: bold; }
+
+.post h1 { font-size: 2.25rem; line-height: 1.15; margin: 0.3rem 0; }
+.post .deck { font-size: 1.25rem; }
+.byline { font-variant: small-caps; letter-spacing: 0.03em; }
+.basis { font-size: 0.95rem; color: var(--muted); border-left: 3px solid var(--rule); padding-left: 0.75rem; }
+.body h2, .body h3 { margin-top: 2rem; line-height: 1.25; }
+.body blockquote { margin: 1.25rem 0; padding-left: 1rem; border-left: 3px solid var(--accent); font-style: italic; }
+.body code { font-size: 0.9em; }
+.body pre { overflow-x: auto; padding: 0.75rem; border: 1px solid var(--rule); }
+.disclosure { margin: 2rem 0 1rem; padding: 0.75rem 1rem; border: 1px solid var(--rule); font-size: 0.95rem; color: var(--muted); }
+footer { margin-top: 3rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.9rem; }
