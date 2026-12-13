@@ -1,3 +1,7 @@
+// The reel: no motion for readers who ask for less; they get the still and the controls.
+const reel = document.querySelector(".reel video");
+if (reel && matchMedia("(prefers-reduced-motion: reduce)").matches) { reel.removeAttribute("autoplay"); reel.pause(); reel.controls = true; }
+
 // Archive search and tag filter. State lives in the URL: ?q=words&tag=a&tag=b (all chosen tags must match).
 (async () => {
   const posts = await fetch("posts.json").then((r) => r.json());

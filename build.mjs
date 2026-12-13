@@ -182,9 +182,9 @@ ${meta.deck ? `<p class="deck">${inline(meta.deck)}</p>` : ""}
 <p class="byline meta">By Thaddeus Nettle${ratingText(meta) ? ` · <span class="rating">${ratingText(meta)}</span>` : ""}</p>
 ${meta.basis ? `<p class="note"><strong>Based on:</strong> ${inline(meta.basis)}</p>` : ""}
 ${meta.note ? `<p class="note"><strong>Note:</strong> ${inline(meta.note)}</p>` : ""}
+${meta.disclosure ? `<aside class="disclosure"><strong>Disclosure.</strong> ${inline(meta.disclosure)}</aside>` : ""}
 <div class="body">${html}</div>
 <p class="tags">${tagLinks(meta.tags, "../")}</p>
-${meta.disclosure ? `<aside class="disclosure"><strong>Disclosure.</strong> ${inline(meta.disclosure)}</aside>` : ""}
 <p><a class="read" href="../index.html#archive">← The archive</a></p>
 </article>`;
   fs.writeFileSync(path.join(OUT, "posts", `${meta.slug}.html`),
@@ -206,7 +206,13 @@ ${p.deck ? `<p class="deck">${esc(p.deck)}</p>` : ""}
 <a class="read" href="posts/${esc(p.slug)}.html" aria-label="Read ${esc(p.title)}">↗</a>
 </li>`;
 
-const home = `<section class="hero" aria-label="Introduction">
+const home = `<figure class="reel">
+<video autoplay muted loop playsinline preload="auto" poster="img/spiral-poster.jpg" width="640" height="264" aria-label="A looping pixel animation: mirrored, kaleidoscopic portraits and synthesizer panels spiralling in jewel colours.">
+<source src="img/spiral.webm" type="video/webm">
+<source src="img/spiral.mp4" type="video/mp4">
+</video>
+</figure>
+<section class="hero" aria-label="Introduction">
 <div class="hero-grid">
 <div class="hero-art"><img src="img/hero.webp" width="1672" height="941" alt="Pixel-art scene: Thaddeus Nettle at his desk in an Art Deco listening room, pen in hand over a modular patch guide, with a modular synthesizer, a Commodore 64 and a tea tray behind him."></div>
 <div class="hero-copy">
