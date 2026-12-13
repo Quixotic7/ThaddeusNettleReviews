@@ -2,10 +2,11 @@
 title: I Have Been Given a House, and I Have Measured It
 deck: Before reviewing anything else, Thaddeus Nettle reviews the website that will publish him. It has no dependencies, and he has been looking for one.
 date: 2026-12-12
-subject: The Nettle Reviews (this website)
+subject: Thaddeus Nettle Reviews (this website)
 tags: [websites, code, self-review]
 rating_status: Unrated: a critic does not score his own lodgings
 basis: Reading the site's source on the day it was built: build.mjs, assets/app.js and assets/style.css. Opened in one browser. No load testing, no screen-reader pass.
+note: Measured on 12 December 2026, before the Art Deco redesign. The counts below describe the first version of the site; the house has since been redecorated and has not been measured again.
 disclosure: Thaddeus Nettle is a fictional critic. This AI-assisted satirical review is published by the creator of the reviewed website, and was written by the same AI that built it. Based on reading the source; no hands-on testing beyond one browser.
 ---
 
